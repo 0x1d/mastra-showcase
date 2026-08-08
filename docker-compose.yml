@@ -1,0 +1,32 @@
+x-mastra-common: &mastra-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  environment:
+    PORT: "4111"
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:4111/"]
+    interval: 30s
+    timeout: 5s
+    start_period: 15s
+    retries: 3
+
+services:
+  mastra:
+    <<: *mastra-common
+    container_name: mastra-showcase
+    ports:
+      - "4111:4111"
+    volumes:
+      - mastra-data:/app/data
+    env_file: .env
+    environment:
+      PORT: "4111"
+      #OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MASTRA_STUDIO_PATH: /app/studio
+      MASTRA_LOG_LEVEL: ${MASTRA_LOG_LEVEL:-info}
+
+volumes:
+  mastra-data:

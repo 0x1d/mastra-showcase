@@ -1,0 +1,12 @@
+node_modules
+dist
+.mastra/output
+.env
+.env.development
+*.db
+*.db-*
+.git
+.gitignore
+output.txt
+.netlify
+.vercel
